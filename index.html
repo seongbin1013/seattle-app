@@ -4,44 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>나의 시애틀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <h1>나의 시애틀</h1>
-      <p>바다와 숲 사이에 있는 도시, 시애틀에서 가 보고 싶은 곳을 모았습니다.</p>
-    </div>
-  </header>
+  <div id="home">
+    <header class="hero">
+      <div id="panorama" class="panorama" aria-hidden="true"></div>
+      <div class="hero-text wrap">
+        <h1>나의 시애틀</h1>
+        <p>아침 시장에서 시작해 밤의 부두에서 끝나는 하루. 가 보고 싶은 곳을 시간 순서대로 모았습니다.</p>
+      </div>
+    </header>
 
-  <main class="wrap">
-    <section aria-labelledby="list-title">
-      <h2 id="list-title">여행지</h2>
-      <ul id="place-list" class="cards"></ul>
-      <p id="empty" class="empty" hidden>아직 여행지가 없습니다. 아래에서 추가해 보세요.</p>
-    </section>
+    <main class="wrap">
+      <section aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">하루의 여행지</h2>
+          <div class="search">
+            <label for="search">이름으로 찾기</label>
+            <input id="search" type="search" autocomplete="off" placeholder="예: 케리 파크">
+          </div>
+        </div>
+        <ul id="place-list" class="cards"></ul>
+        <p id="empty" class="empty" role="status"></p>
+      </section>
 
-    <section class="add" aria-labelledby="add-title">
-      <h2 id="add-title">여행지 추가하기</h2>
-      <form id="add-form" novalidate>
-        <label for="add-name">여행지 이름</label>
-        <input id="add-name" type="text" maxlength="40" autocomplete="off" aria-describedby="add-error">
-        <p id="add-error" class="error" role="alert"></p>
-        <label for="add-desc">소개</label>
-        <input id="add-desc" type="text" maxlength="120" autocomplete="off">
-        <button type="submit" class="primary">추가하기</button>
-      </form>
-    </section>
+      <section class="add" aria-labelledby="add-title">
+        <div>
+          <h2 id="add-title">여행지 추가하기</h2>
+          <p>시간대를 고르면 그 시간의 하늘이 그려지고, 하루 순서에 맞는 자리에 들어갑니다.</p>
+        </div>
+        <form id="add-form" novalidate></form>
+      </section>
 
-    <section aria-labelledby="tip-title">
-      <h2 id="tip-title">여행 팁</h2>
-      <ul class="tips">
-        <li>겨울에는 비가 자주 옵니다. 모자가 달린 방수 겉옷을 챙기세요.</li>
-        <li>언덕이 많습니다. 오래 걸어도 편한 신발을 신으세요.</li>
-        <li>운영 시간은 계절마다 다를 수 있습니다. 가기 전에 공식 홈페이지를 확인하세요.</li>
-      </ul>
-    </section>
-  </main>
+      <section class="tips" aria-labelledby="tip-title">
+        <h2 id="tip-title">겨울 여행 팁</h2>
+        <ul>
+          <li><strong>비</strong>겨울에는 비가 자주 옵니다. 모자가 달린 방수 겉옷이 편합니다.</li>
+          <li><strong>해</strong>1월 중순에는 오후 4시 40분쯤 해가 집니다. 전망 좋은 곳은 일찍 가세요.</li>
+          <li><strong>언덕</strong>가파른 길이 많습니다. 미끄럽지 않은 신발을 신으세요.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <main id="detail" class="detail" hidden></main>
 
   <script src="app.js"></script>
 </body>
